@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Cable Speed</title>
+  <style>
+  #length {
+      width: 400px;
+    }
+  .planet {
+    display: block;
+    margin: 0 auto;
+    width: 100px;
+    height: 100px;
+    background: #189bff;
+    border-radius: 50%;
+  }
+  </style>
+</head>
+<body>
+  
+  <h1>How long would it take for you to walk around a planet's circumfrence?</h1>
+  <p>We will first set our normal walking speed to 3 mph</p>
+
+  <p>Equation: T = C/s</p>
+  <ul>
+  <li>T: time</li>
+  <li>C: circumfrence</li>
+  <li>s: speed (mph)</li>
+  </ul>
+
+  <p>For refrence, here are circumfrences of planets within our solar system that you can try out </p>
+
+<ul>
+  <li>Mercury: ~9,525 miles</li>
+  <li>Venus: ~23,627 miles</li>
+  <li>Earth: ~24,901 miles</li>
+  <li>Mars: ~13,263 miles</li>
+  <li>Jupiter: ~273,394 miles</li>
+  <li>Saturn: ~227,350 miles</li>
+  <li>Uranus: ~99,790 miles</li>
+  <li>Neptune: ~97,160 miles</li>
+</ul>   
+  
+  <p>The slider will change the planet's circumfrence</p>
+
+  <input type="range" id="length" min="10" max="300" value="25">
+  <p>Circumfrence: ~<span id="c">25</span>,000 miles</p>
+  <p>Time: ~<span id="t">347</span> days</p>
+
+  <p>Planet representation:</p>
+  <div class="planet" id="planet"></div>
+
+  <script>
+    const slider = document.getElementById("length");
+    const circumfrenceValue = document.getElementById("c");
+    const timeValue = document.getElementById("t");
+    const planet = document.getElementById("planet");
+
+    slider.addEventListener("input", () => {
+      circumfrenceValue.textContent = slider.value;
+      timeValue.textContent = Math.round((slider.value * 1000) / 3 / 24);
+      planet.style.width = slider.value + "px"
+      planet.style.height = slider.value + "px"
+    });
+  </script>
+</body>
+</html>   
+
